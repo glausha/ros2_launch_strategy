@@ -1,0 +1,44 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Control subsystem parameters
+# Includes: motor driver and path follower nodes
+
+# -----------------------------------------------------------------------------
+# Motor Control
+# -----------------------------------------------------------------------------
+
+motor_node:
+  ros__parameters:
+    max_velocity: 1.0
+    max_acceleration: 0.5
+    max_deceleration: 1.0
+    control_frequency: 100.0
+    # PID gains
+    pid_kp: 1.0
+    pid_ki: 0.0
+    pid_kd: 0.1
+    # Hardware interface
+    motor_port: "/dev/ttyUSB0"
+    baud_rate: 115200
+
+# -----------------------------------------------------------------------------
+# Path Following
+# -----------------------------------------------------------------------------
+
+follower_node:
+  ros__parameters:
+    controller_type: "pure_pursuit"
+    lookahead_distance: 0.5
+    linear_velocity: 0.5
+    angular_velocity_limit: 1.0
+    goal_reached_threshold: 0.1
+    transform_tolerance: 0.5
+
+odometry_node:
+  ros__parameters:
+    publish_rate: 50.0
+    odom_frame: "odom"
+    base_frame: "base_link"
+    wheel_separation: 0.3
+    wheel_radius: 0.05

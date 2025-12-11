@@ -1,0 +1,42 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Top-level bringup configuration
+# System-wide settings and lifecycle manager configuration
+
+# -----------------------------------------------------------------------------
+# System Configuration
+# -----------------------------------------------------------------------------
+
+system:
+  ros__parameters:
+    # Environment mode: "simulation" or "real"
+    mode: "real"
+    # Enable/disable subsystems
+    enable_perception: true
+    enable_planning: true
+    enable_control: true
+
+# -----------------------------------------------------------------------------
+# Lifecycle Manager
+# -----------------------------------------------------------------------------
+
+lifecycle_manager:
+  ros__parameters:
+    autostart: true
+    bond_timeout: 4.0
+    # Managed node names (in startup order)
+    node_names:
+      # Perception nodes
+      - "camera_node"
+      - "lidar_node"
+      - "detector_node"
+      - "pointcloud_processor_node"
+      # Planning nodes
+      - "planner_node"
+      - "costmap_node"
+      - "bt_executor_node"
+      # Control nodes
+      - "motor_node"
+      - "follower_node"
+      - "odometry_node"

@@ -1,0 +1,19 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Common default parameters shared across all nodes
+# These values are used as base defaults and can be overridden by subsystem configs
+
+/**:
+  ros__parameters:
+    # Common TF frame settings
+    base_frame: "base_link"
+    odom_frame: "odom"
+    map_frame: "map"
+
+    # Common timing settings
+    use_sim_time: false
+
+    # Common quality of service
+    qos_reliability: "reliable"
+    qos_durability: "volatile"

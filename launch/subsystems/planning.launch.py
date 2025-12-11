@@ -5,10 +5,16 @@
 Planning subsystem launch file.
 Contains path planning and decision making nodes as composable components.
 Supports lifecycle management for external state control.
+
+Parameters are loaded in the following order (later overrides earlier):
+    1. defaults/common.yaml     - Shared defaults
+    2. subsystems/planning.yaml - Subsystem-specific parameters
+    3. overrides/sim.yaml or overrides/real.yaml - Environment overrides
 """
 
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
+from launch.conditions import IfCondition, UnlessCondition
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import ComposableNodeContainer
 from launch_ros.descriptions import ComposableNode
@@ -22,10 +28,28 @@ def generate_launch_description():
         description='Use simulation mode'
     )
 
-    params_file_arg = DeclareLaunchArgument(
-        'params_file',
+    common_params_arg = DeclareLaunchArgument(
+        'common_params_file',
         default_value='',
-        description='Path to the parameter file'
+        description='Path to common default parameters'
+    )
+
+    subsystem_params_arg = DeclareLaunchArgument(
+        'subsystem_params_file',
+        default_value='',
+        description='Path to subsystem-specific parameters'
+    )
+
+    override_sim_params_arg = DeclareLaunchArgument(
+        'override_sim_params_file',
+        default_value='',
+        description='Path to simulation override parameters'
+    )
+
+    override_real_params_arg = DeclareLaunchArgument(
+        'override_real_params_file',
+        default_value='',
+        description='Path to real hardware override parameters'
     )
 
     log_level_arg = DeclareLaunchArgument(
@@ -36,11 +60,14 @@ def generate_launch_description():
 
     # Launch configurations
     use_sim = LaunchConfiguration('use_sim')
-    params_file = LaunchConfiguration('params_file')
+    common_params_file = LaunchConfiguration('common_params_file')
+    subsystem_params_file = LaunchConfiguration('subsystem_params_file')
+    override_sim_params_file = LaunchConfiguration('override_sim_params_file')
+    override_real_params_file = LaunchConfiguration('override_real_params_file')
     log_level = LaunchConfiguration('log_level')
 
-    # Planning container with composable nodes
-    planning_container = ComposableNodeContainer(
+    # Planning container for simulation
+    planning_container_sim = ComposableNodeContainer(
         name='planning_container',
         namespace='',
         package='rclcpp_components',
@@ -51,7 +78,11 @@ def generate_launch_description():
             #     package='path_planner',
             #     plugin='path_planner::PlannerNode',
             #     name='planner_node',
-            #     parameters=[params_file],
+            #     parameters=[
+            #         common_params_file,
+            #         subsystem_params_file,
+            #         override_sim_params_file,
+            #     ],
             #     extra_arguments=[{'use_intra_process_comms': True}],
             # ),
             # Behavior tree executor (example)
@@ -59,17 +90,63 @@ def generate_launch_description():
             #     package='behavior_tree',
             #     plugin='behavior_tree::BTExecutor',
             #     name='bt_executor_node',
-            #     parameters=[params_file],
+            #     parameters=[
+            #         common_params_file,
+            #         subsystem_params_file,
+            #         override_sim_params_file,
+            #     ],
             #     extra_arguments=[{'use_intra_process_comms': True}],
             # ),
         ],
         output='screen',
         arguments=['--ros-args', '--log-level', log_level],
+        condition=IfCondition(use_sim),
+    )
+
+    # Planning container for real hardware
+    planning_container_real = ComposableNodeContainer(
+        name='planning_container',
+        namespace='',
+        package='rclcpp_components',
+        executable='component_container',
+        composable_node_descriptions=[
+            # Path planner (example - replace with actual package)
+            # ComposableNode(
+            #     package='path_planner',
+            #     plugin='path_planner::PlannerNode',
+            #     name='planner_node',
+            #     parameters=[
+            #         common_params_file,
+            #         subsystem_params_file,
+            #         override_real_params_file,
+            #     ],
+            #     extra_arguments=[{'use_intra_process_comms': True}],
+            # ),
+            # Behavior tree executor (example)
+            # ComposableNode(
+            #     package='behavior_tree',
+            #     plugin='behavior_tree::BTExecutor',
+            #     name='bt_executor_node',
+            #     parameters=[
+            #         common_params_file,
+            #         subsystem_params_file,
+            #         override_real_params_file,
+            #     ],
+            #     extra_arguments=[{'use_intra_process_comms': True}],
+            # ),
+        ],
+        output='screen',
+        arguments=['--ros-args', '--log-level', log_level],
+        condition=UnlessCondition(use_sim),
     )
 
     return LaunchDescription([
         use_sim_arg,
-        params_file_arg,
+        common_params_arg,
+        subsystem_params_arg,
+        override_sim_params_arg,
+        override_real_params_arg,
         log_level_arg,
-        planning_container,
+        planning_container_sim,
+        planning_container_real,
     ])

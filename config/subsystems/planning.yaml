@@ -1,0 +1,43 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Planning subsystem parameters
+# Includes: planner and behavior tree executor nodes
+
+# -----------------------------------------------------------------------------
+# Path Planning
+# -----------------------------------------------------------------------------
+
+planner_node:
+  ros__parameters:
+    planner_type: "rrt_star"
+    max_planning_time: 5.0
+    goal_tolerance: 0.1
+    path_resolution: 0.05
+    collision_check_resolution: 0.01
+    # RRT* specific
+    max_iterations: 5000
+    goal_bias: 0.05
+    rewire_factor: 1.1
+
+costmap_node:
+  ros__parameters:
+    global_frame: "map"
+    robot_base_frame: "base_link"
+    resolution: 0.05
+    width: 10.0
+    height: 10.0
+    inflation_radius: 0.55
+    cost_scaling_factor: 10.0
+
+# -----------------------------------------------------------------------------
+# Behavior Tree
+# -----------------------------------------------------------------------------
+
+bt_executor_node:
+  ros__parameters:
+    bt_xml_path: ""
+    tick_rate: 10.0
+    default_behavior: "navigate"
+    recovery_enabled: true
+    max_recovery_attempts: 3
