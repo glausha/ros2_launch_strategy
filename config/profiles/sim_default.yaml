@@ -1,0 +1,20 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Default simulation profile
+
+profile:
+  name: "sim_default"
+  description: "Default simulation environment"
+
+  # YAML files to merge (later overrides earlier)
+  layers:
+    # Base configuration
+    - base/common.yaml
+    - base/lifecycle.yaml
+    # Subsystem defaults
+    - subsystems/perception.yaml
+    - subsystems/planning.yaml
+    - subsystems/control.yaml
+    # Environment override (last to ensure sim settings apply)
+    - environments/sim.yaml

@@ -1,0 +1,20 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Camera v2 hardware variant (higher resolution)
+
+camera_node:
+  ros__parameters:
+    frame_id: "camera_v2_link"
+    image_width: 1920
+    image_height: 1080
+    fps: 60.0
+    auto_exposure: true
+    exposure_time_ms: 8.0
+    gain: 1.2
+    # v2 specific settings
+    driver_type: "realsense"
+    serial_number: ""
+    enable_depth: true
+    depth_width: 1280
+    depth_height: 720

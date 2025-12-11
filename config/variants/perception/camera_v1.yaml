@@ -1,0 +1,17 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Camera v1 hardware variant
+
+camera_node:
+  ros__parameters:
+    frame_id: "camera_v1_link"
+    image_width: 640
+    image_height: 480
+    fps: 30.0
+    auto_exposure: true
+    exposure_time_ms: 10.0
+    gain: 1.0
+    # v1 specific settings
+    driver_type: "usb_cam"
+    device: "/dev/video0"

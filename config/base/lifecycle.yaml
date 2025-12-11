@@ -1,0 +1,53 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Lifecycle manager configuration
+#
+# The lifecycle manager handles automatic state transitions for managed nodes.
+# Nodes are transitioned in the order specified in node_names.
+#
+# State transition sequence:
+#   unconfigured -> inactive -> active
+#
+# Bond monitoring ensures nodes remain healthy during operation.
+# If a node's bond breaks, the lifecycle manager can take corrective action.
+
+lifecycle_manager:
+  ros__parameters:
+    # Automatically start managing nodes on launch
+    # Set to false for manual lifecycle control
+    autostart: true
+
+    # Timeout for bond connections (seconds)
+    # If a managed node doesn't respond within this time, it's considered failed
+    bond_timeout: 4.0
+
+    # Timeout for state transitions (seconds)
+    # How long to wait for a node to complete a state transition
+    # -1 means wait indefinitely
+    attempt_respawn_reconnection: true
+    bond_respawn_max_duration: 10.0
+
+    # Managed node names (in startup order)
+    # Nodes are activated in this order and deactivated in reverse order
+    # IMPORTANT: Order matters for dependencies (e.g., sensors before processors)
+    node_names:
+      # === Perception Subsystem ===
+      # Sensor drivers first (data sources)
+      - "camera_node"
+      - "lidar_node"
+      # Processing nodes after (depend on sensor data)
+      - "detector_node"
+      - "pointcloud_processor_node"
+
+      # === Planning Subsystem ===
+      # Costmap before planner (planner depends on costmap)
+      - "costmap_node"
+      - "planner_node"
+      - "bt_executor_node"
+
+      # === Control Subsystem ===
+      # Odometry first (other control nodes may depend on it)
+      - "odometry_node"
+      - "follower_node"
+      - "motor_node"

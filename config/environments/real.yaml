@@ -1,25 +1,20 @@
 # Copyright 2024 Glauca
 # SPDX-License-Identifier: Apache-2.0
 #
-# Real hardware environment overrides
-# These values override the defaults when running on real hardware
+# Real hardware environment settings
 
 /**:
   ros__parameters:
     use_sim_time: false
 
-# Real hardware sensor settings
 camera_node:
   ros__parameters:
-    # Camera-specific calibration
     camera_info_url: "file://$(find-pkg-share ros2_launch_strategy)/calibration/camera.yaml"
 
 lidar_node:
   ros__parameters:
-    # Real LiDAR IP configuration
     device_ip: "192.168.1.100"
 
-# Real hardware motor settings
 motor_node:
   ros__parameters:
     motor_port: "/dev/ttyUSB0"

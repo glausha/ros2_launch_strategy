@@ -1,8 +1,7 @@
 # Copyright 2024 Glauca
 # SPDX-License-Identifier: Apache-2.0
 #
-# Simulation environment overrides
-# These values override the defaults when running in simulation mode
+# Simulation environment settings
 
 /**:
   ros__parameters:
@@ -12,20 +11,18 @@
 camera_node:
   ros__parameters:
     frame_id: "camera_link_sim"
-    fps: 60.0  # Higher FPS in simulation
+    fps: 60.0
 
 lidar_node:
   ros__parameters:
-    scan_frequency: 20.0  # Higher frequency in simulation
+    scan_frequency: 20.0
 
-# Disable GPU for simulation (optional)
 detector_node:
   ros__parameters:
     use_gpu: false
     model_path: "$(find-pkg-share ros2_launch_strategy)/models/detector_sim.onnx"
 
-# Simulated motor (no hardware port)
 motor_node:
   ros__parameters:
-    motor_port: ""  # Empty for simulation
+    motor_port: ""
     simulation_mode: true

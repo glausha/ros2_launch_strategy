@@ -1,0 +1,17 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Motor controller v1 variant
+
+motor_node:
+  ros__parameters:
+    # v1 motor controller settings
+    controller_type: "pwm"
+    max_velocity: 1.0
+    max_acceleration: 0.5
+    wheel_base: 0.3
+    wheel_radius: 0.05
+    encoder_resolution: 1024
+    pid_p: 1.0
+    pid_i: 0.1
+    pid_d: 0.01

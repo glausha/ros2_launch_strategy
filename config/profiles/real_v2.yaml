@@ -1,0 +1,23 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Real hardware v2 profile
+
+profile:
+  name: "real_v2"
+  description: "Real environment with v2 hardware (RealSense, CAN motor)"
+
+  # YAML files to merge (later overrides earlier)
+  layers:
+    # Base configuration
+    - base/common.yaml
+    - base/lifecycle.yaml
+    # Subsystem defaults
+    - subsystems/perception.yaml
+    - subsystems/planning.yaml
+    - subsystems/control.yaml
+    # Hardware variants
+    - variants/perception/camera_v2.yaml
+    - variants/control/motor_v2.yaml
+    # Environment override
+    - environments/real.yaml

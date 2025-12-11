@@ -1,0 +1,21 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Motor controller v2 variant (CAN bus based)
+
+motor_node:
+  ros__parameters:
+    # v2 motor controller settings
+    controller_type: "canopen"
+    can_interface: "can0"
+    max_velocity: 2.0
+    max_acceleration: 1.0
+    wheel_base: 0.35
+    wheel_radius: 0.075
+    encoder_resolution: 4096
+    pid_p: 2.0
+    pid_i: 0.2
+    pid_d: 0.02
+    # v2 specific
+    enable_torque_control: true
+    max_torque: 10.0
