@@ -1,0 +1,75 @@
+# Copyright 2024 Glauca
+# SPDX-License-Identifier: Apache-2.0
+#
+# Parameter file for ROS2 system
+# All parameters are organized by node name
+
+# =============================================================================
+# Perception Subsystem
+# =============================================================================
+
+camera_node:
+  ros__parameters:
+    frame_id: "camera_link"
+    image_width: 640
+    image_height: 480
+    fps: 30.0
+    auto_exposure: true
+
+lidar_node:
+  ros__parameters:
+    frame_id: "lidar_link"
+    scan_frequency: 10.0
+    range_min: 0.1
+    range_max: 30.0
+
+detector_node:
+  ros__parameters:
+    confidence_threshold: 0.5
+    nms_threshold: 0.4
+    model_path: ""
+
+# =============================================================================
+# Planning Subsystem
+# =============================================================================
+
+planner_node:
+  ros__parameters:
+    planner_type: "rrt_star"
+    max_planning_time: 5.0
+    goal_tolerance: 0.1
+
+bt_executor_node:
+  ros__parameters:
+    bt_xml_path: ""
+    tick_rate: 10.0
+
+# =============================================================================
+# Control Subsystem
+# =============================================================================
+
+motor_node:
+  ros__parameters:
+    max_velocity: 1.0
+    max_acceleration: 0.5
+    control_frequency: 100.0
+
+follower_node:
+  ros__parameters:
+    lookahead_distance: 0.5
+    linear_velocity: 0.5
+    angular_velocity_limit: 1.0
+
+# =============================================================================
+# Lifecycle Manager (optional)
+# =============================================================================
+
+lifecycle_manager:
+  ros__parameters:
+    autostart: true
+    node_names:
+      - "camera_node"
+      - "lidar_node"
+      - "detector_node"
+      - "planner_node"
+      - "motor_node"

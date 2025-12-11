@@ -1,0 +1,43 @@
+# Build artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ROS2 specific
+*.bag
+*.db3
+*.yaml.lock
+
+# Private configuration (DO NOT COMMIT)
+config/private/
+*.private.yaml
+*.local.yaml
+.env
+.env.local
+credentials.json
+secrets.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

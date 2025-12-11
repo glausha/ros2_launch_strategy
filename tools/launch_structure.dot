@@ -1,0 +1,35 @@
+digraph LaunchStructure {
+    rankdir=TB;
+    node [shape=box, style=filled];
+
+    // Launch files
+    node [fillcolor="#4A90D9"];
+    bringup_launch_py [label="bringup.launch.py", fillcolor="#4A90D9"];
+    subsystems_perception_launch_py [label="perception.launch.py", fillcolor="#90D94A"];
+    subsystems_control_launch_py [label="control.launch.py", fillcolor="#90D94A"];
+    subsystems_planning_launch_py [label="planning.launch.py", fillcolor="#90D94A"];
+    include_common_args_launch_py [label="common_args.launch.py", fillcolor="#D9D94A"];
+
+    // Containers
+    node [shape=cylinder, fillcolor="#D94A90"];
+    perception_container [label="perception_container"];
+    control_container [label="control_container"];
+    planning_container [label="planning_container"];
+
+    // Relationships
+    bringup_launch_py -> perception_launch_py;
+    bringup_launch_py -> planning_launch_py;
+    bringup_launch_py -> control_launch_py;
+    subsystems_perception_launch_py -> perception_container;
+    subsystems_control_launch_py -> control_container;
+    subsystems_planning_launch_py -> planning_container;
+
+    // Legend
+    subgraph cluster_legend {
+        label="Legend";
+        legend_main [label="Main Launch", fillcolor="#4A90D9"];
+        legend_sub [label="Subsystem", fillcolor="#90D94A"];
+        legend_inc [label="Include", fillcolor="#D9D94A"];
+        legend_cont [label="Container", shape=cylinder, fillcolor="#D94A90"];
+    }
+}
